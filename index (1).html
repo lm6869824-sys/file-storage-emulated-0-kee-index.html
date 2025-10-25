@@ -3,54 +3,65 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Portal</title>
+<title>Portal — Unified Client & Monitor</title>
 <style>
-  :root{
-    --bg:#05040a;
-    --card:#0b0f1a;
-    --muted:#9fb8ff;
-    --neon1:#7c4dff; /* violet */
-    --neon2:#00c2ff; /* cyan */
-    --accent:#8a6bff;
-    --glass: rgba(255,255,255,0.03);
-    --txt:#e9f2ff;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:
-    radial-gradient(600px 200px at 10% 10%, rgba(124,77,255,0.06), transparent 10%),
-    linear-gradient(180deg,#03020a 0%, #071025 60%, #040412 100%); color:var(--txt); font-family:Inter,Segoe UI,Arial,sans-serif;}
-  .wrap{max-width:980px;margin:28px auto;padding:18px;}
-  header{display:flex;align-items:center;justify-content:space-between;}
-  .brand{display:flex;flex-direction:column;}
-  h1{margin:0;font-size:1.25rem;color:var(--neon2);letter-spacing:0.6px;}
-  .subtitle{color:var(--muted);font-size:0.88rem;margin-top:4px;}
-
-  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03); box-shadow:0 12px 40px rgba(0,0,0,0.6)}
-  .row{display:flex;gap:10px;align-items:center}
-  input[type="text"], input[type="password"], input[type="number"], input[type="date"], select{
-    width:100%; padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.03);
-    background:#071023; color:var(--txt); outline:none; font-size:1rem;
-  }
-  button{border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:800;color:#031028;background:linear-gradient(90deg,var(--neon2),var(--neon1));box-shadow:0 12px 30px rgba(124,77,255,0.06);transition:transform .12s,box-shadow .12s}
-  button:hover{transform:translateY(-3px); box-shadow:0 20px 50px rgba(124,77,255,0.12)}
-  .secondary{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);font-weight:700}
-  .section{display:none;margin-top:14px}
-  .show{display:block}
-  .profile{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#08102a;border-radius:10px;margin-bottom:12px;border:1px solid rgba(0,194,255,0.04)}
-  .links{display:flex;gap:8px;align-items:center}
-  .small{font-size:0.88rem;color:var(--muted)}
-  table{width:100%;border-collapse:collapse;margin-top:10px}
-  th,td{padding:8px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.03);font-size:0.95rem}
-  th{background:linear-gradient(90deg,var(--neon2),var(--neon1));color:#041022;font-weight:800}
-  .status{display:inline-block;padding:6px 8px;border-radius:8px;font-weight:700}
-  .status.active{background:rgba(0,194,255,0.08);color:var(--neon2)}
-  .status.inactive{background:rgba(255,255,255,0.02);color:var(--muted)}
-  .withdraw-status{padding:4px 8px;border-radius:6px;font-weight:700;color:#111;display:inline-block}
-  .processing{background:#ffd54d}
-  .paid{background:#7cffb2}
-  .transactions{max-height:300px;overflow:auto;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.02);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
-  footer{margin-top:18px;color:var(--muted);font-size:0.9rem}
-  @media(max-width:820px){header{flex-direction:column;align-items:flex-start} .row{flex-direction:column}}
+:root{
+  --bg:#03020a;
+  --panel:#071025;
+  --muted:#9fb8ff;
+  --violet:#7c4dff;
+  --cyan:#00c2ff;
+  --glass:rgba(255,255,255,0.03);
+  --txt:#e9f2ff;
+  --ok:#7cffb2;
+  --warn:#ffd54d;
+  --danger:#ff9b9b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; font-family:Inter,Segoe UI,Arial,sans-serif; color:var(--txt);
+  background:
+    radial-gradient(800px 220px at 10% 12%, rgba(124,77,255,0.04), transparent 12%),
+    radial-gradient(700px 260px at 90% 80%, rgba(0,194,255,0.02), transparent 10%),
+    linear-gradient(180deg,#01010a 0%, #06102a 60%, #040412 100%);
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1100px;margin:28px auto;padding:18px;}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;flex-direction:column}
+h1{margin:0;font-size:1.3rem;color:var(--cyan)}
+.subtitle{color:var(--muted);font-size:0.9rem}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00)); padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03); box-shadow:0 10px 40px rgba(0,0,0,0.6)}
+.row{display:flex;gap:10px;align-items:center}
+input[type="text"], input[type="password"], input[type="number"], input[type="date"], select{
+  width:100%; padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.03);
+  background:#071023; color:var(--txt); outline:none; font-size:1rem;
+}
+button{border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:800;color:#031028;background:linear-gradient(90deg,var(--cyan),var(--violet));box-shadow:0 12px 30px rgba(124,77,255,0.06);transition:transform .12s,box-shadow .12s}
+button:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(124,77,255,0.12)}
+.secondary{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);font-weight:700}
+.section{display:none;margin-top:14px}
+.show{display:block}
+.profile{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#08102a;border-radius:10px;margin-bottom:12px;border:1px solid rgba(0,194,255,0.04)}
+.links{display:flex;gap:8px;align-items:center}
+.small{font-size:0.88rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{padding:8px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.03);font-size:0.95rem}
+th{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#041022;font-weight:800}
+.status{display:inline-block;padding:6px 8px;border-radius:8px;font-weight:700}
+.status.active{background:rgba(0,194,255,0.08);color:var(--cyan)}
+.status.inactive{background:rgba(255,255,255,0.02);color:var(--muted)}
+.withdraw-status{padding:4px 8px;border-radius:6px;font-weight:700;color:#111;display:inline-block}
+.processing{background:var(--warn)}
+.approved{background:var(--ok)}
+.paid{background:rgba(255,155,155,0.9)}
+.transactions{max-height:300px;overflow:auto;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.02);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+.grid{display:grid;grid-template-columns:1fr 380px;gap:16px;margin-top:14px}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.glow{animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%{box-shadow:0 6px 18px rgba(124,77,255,0.04)}50%{box-shadow:0 18px 40px rgba(124,77,255,0.12)}100%{box-shadow:0 6px 18px rgba(124,77,255,0.04)}}
+footer{margin-top:14px;color:var(--muted);font-size:0.9rem}
+a.link{color:var(--cyan);text-decoration:none}
 </style>
 </head>
 <body>
@@ -58,14 +69,14 @@
     <header>
       <div class="brand">
         <h1>Portal</h1>
-        <div class="subtitle">Play — Earn — Withdraw</div>
+        <div class="subtitle">Play • Earn • Withdraw</div>
       </div>
-      <div class="small">Blue-Violet Cyberpunk • Local mode</div>
+      <div class="small">Unified client & monitor — local mode</div>
     </header>
 
-    <!-- LOGIN PAGE -->
-    <div id="loginPage" class="card section show">
-      <h2 style="margin:0 0 10px 0;color:var(--neon1)">Access</h2>
+    <!-- LOGIN -->
+    <div id="loginCard" class="card section show">
+      <h2 style="margin:0 0 8px 0;color:var(--violet)">Access</h2>
       <div class="row">
         <div style="flex:1">
           <div class="small">Username</div>
@@ -75,21 +86,21 @@
           <div class="small">Password</div>
           <input id="loginPass" type="password" placeholder="password">
         </div>
-        <div style="width:120px">
+        <div style="width:110px">
           <div style="height:28px"></div>
-          <button id="loginBtn">Login</button>
+          <button id="loginBtn" class="glow">Login</button>
         </div>
       </div>
       <div style="margin-top:12px;display:flex;gap:8px;">
-        <button id="gotoRegister" class="secondary">Register</button>
-        <button id="gotoForgot" class="secondary">Forgot Password</button>
+        <button id="btnGotoRegister" class="secondary">Register</button>
+        <button id="btnGotoForgot" class="secondary">Forgot</button>
       </div>
-      <div style="margin-top:10px" class="small">New accounts must be activated by admin before they can play or withdraw.</div>
+      <div style="margin-top:10px" class="small">New accounts are inactive until activated by the monitoring account.</div>
     </div>
 
-    <!-- REGISTER PAGE -->
-    <div id="registerPage" class="card section">
-      <h2 style="margin:0 0 10px 0;color:var(--neon1)">Create account</h2>
+    <!-- REGISTER -->
+    <div id="registerCard" class="card section">
+      <h2 style="margin:0 0 8px 0;color:var(--violet)">Create account</h2>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <div>
           <div class="small">Username</div>
@@ -104,10 +115,10 @@
           <input id="regPass" type="password" placeholder="password">
         </div>
         <div>
-          <div class="small">Confirm password</div>
+          <div class="small">Confirm</div>
           <input id="regPass2" type="password" placeholder="confirm password">
         </div>
-        <div style="grid-column:1/ -1">
+        <div style="grid-column:1/-1">
           <div class="small">Security question</div>
           <select id="regQ">
             <option value="pet">First pet's name?</option>
@@ -116,18 +127,803 @@
             <option value="hero">Favorite hero?</option>
           </select>
         </div>
-        <div style="grid-column:1/ -1">
+        <div style="grid-column:1/-1">
           <div class="small">Answer</div>
-          <input id="regA" type="text" placeholder="answer">
+          <input id="regA" type="text">
         </div>
       </div>
       <div style="margin-top:12px;display:flex;gap:8px;">
-        <button id="registerBtn">Register</button>
-        <button id="backToLoginFromReg" class="secondary">Back</button>
+        <button id="registerBtn" class="glow">Register</button>
+        <button id="backToLoginFromRegister" class="secondary">Back</button>
       </div>
-      <div style="margin-top:8px" class="small">After register your account remains inactive until activated by admin.</div>
     </div>
 
+    <!-- FORGOT -->
+    <div id="forgotCard" class="card section">
+      <h2 style="margin:0 0 8px 0;color:var(--violet)">Reset password</h2>
+      <div id="fpStep1">
+        <div class="small">Username</div>
+        <input id="fpUser" type="text" placeholder="username">
+        <div class="small" style="margin-top:8px">Birthdate</div>
+        <input id="fpBirth" type="date">
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <button id="fpFindBtn" class="glow">Find</button>
+          <button id="backToLoginFromFP" class="secondary">Back</button>
+        </div>
+      </div>
+      <div id="fpStep2" style="display:none;margin-top:10px;">
+        <div class="small">Security question for <strong id="fpUserLabel"></strong>:</div>
+        <div id="fpQuestion" style="font-weight:700;margin:8px 0"></div>
+        <div class="small">Answer</div>
+        <input id="fpAnswer" type="text">
+        <div style="margin-top:8px;display:flex;gap:8px;">
+          <button id="fpCheckBtn" class="glow">Check</button>
+          <button id="fpCancel2" class="secondary">Cancel</button>
+        </div>
+      </div>
+      <div id="fpStep3" style="display:none;margin-top:10px;">
+        <div class="small">Set new password for <strong id="fpUserLabel2"></strong></div>
+        <input id="fpNewPass" type="password" placeholder="new password" style="margin-top:6px">
+        <input id="fpNewPass2" type="password" placeholder="confirm new password" style="margin-top:8px">
+        <div style="margin-top:8px;display:flex;gap:8px;">
+          <button id="fpSetBtn" class="glow">Set Password</button>
+          <button id="fpCancel3" class="secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD / CLIENT -->
+    <div id="clientDashboard" class="card section">
+      <div class="profile">
+        <div>
+          <div style="font-weight:800" id="profileName">Guest</div>
+          <div class="small">Balance: <strong id="balance">0</strong>₱</div>
+          <div class="small" id="accState" style="margin-top:6px"></div>
+        </div>
+        <div class="links">
+          <button id="logoutBtnClient" class="secondary">Logout</button>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px">
+        <button id="btnPlay" class="glow">Play Game</button>
+        <button id="btnWithdraw" class="glow">Withdraw</button>
+        <button id="btnTx" class="glow">Transactions</button>
+      </div>
+      <div class="small">Each correct answer gives +2₱. 5 questions per session. Min withdraw ₱5.</div>
+    </div>
+
+    <!-- GAME PAGE -->
+    <div id="gameCard" class="card section">
+      <h2 style="margin:0 0 8px 0;color:var(--violet)">Game</h2>
+      <div class="small" id="gameCounter">Question 0 / 5</div>
+      <div id="questionText" style="margin:12px 0;color:var(--cyan);font-weight:700"></div>
+      <div class="small">Your answer</div>
+      <input id="answerInput" type="text">
+      <div style="margin-top:10px;display:flex;gap:8px;">
+        <button id="submitAnswer" class="glow">Submit</button>
+        <button id="backFromGame" class="secondary">Back</button>
+      </div>
+      <div style="margin-top:10px" class="small">Streak resets on wrong answer.</div>
+    </div>
+
+    <!-- WITHDRAW PAGE -->
+    <div id="withdrawCard" class="card section">
+      <h2 style="margin:0 0 8px 0;color:var(--violet)">Withdraw</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div>
+          <div class="small">Method</div>
+          <select id="wMethod"><option value="gcash">GCash</option><option value="paymaya">PayMaya</option></select>
+        </div>
+        <div>
+          <div class="small">Number</div>
+          <input id="wNumber" type="text" placeholder="09XXXXXXXXX">
+        </div>
+        <div style="grid-column:1/-1">
+          <div class="small">Amount (min ₱5)</div>
+          <input id="wAmount" type="number" min="5" placeholder="5">
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;">
+        <button id="reqWithdraw" class="glow">Request Withdraw</button>
+        <button id="backFromWithdraw" class="secondary">Back</button>
+      </div>
+      <div style="margin-top:12px">
+        <div class="small">Your withdraw requests</div>
+        <div id="myWithdraws" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <!-- TRANSACTIONS PAGE -->
+    <div id="txCard" class="card section">
+      <h2 style="margin:0 0 8px 0;color:var(--violet)">Transactions</h2>
+      <div id="txList" class="transactions"></div>
+      <div style="margin-top:10px"><button id="backFromTx" class="secondary">Back</button></div>
+    </div>
+
+    <!-- ADMIN DASHBOARD (same file) -->
+    <div id="adminCard" class="card section">
+      <h2 style="margin:0 0 8px 0;color:var(--violet)">Control Panel</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div style="display:flex;gap:8px;align-items:center">
+          <div class="small">Search</div>
+          <input id="adminSearch" type="text" placeholder="search username...">
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div class="small">Auto-refresh</div>
+          <button id="adminRefreshToggle" class="secondary">ON</button>
+          <button id="adminLogout" class="secondary">Exit</button>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:10px">
+        <div>
+          <div style="margin-bottom:8px">
+            <strong>Users</strong>
+          </div>
+          <div style="max-height:320px;overflow:auto">
+            <table id="adminUsersTable"><thead><tr><th>Username</th><th>Balance</th><th>Status</th><th>Action</th></tr></thead><tbody></tbody></table>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong>Withdraw requests</strong>
+            <div style="max-height:260px;overflow:auto;margin-top:8px">
+              <table id="adminWithdrawTable"><thead><tr><th>User</th><th>Method</th><th>Number</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody></tbody></table>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="margin-bottom:8px">
+            <strong>Selected user</strong>
+            <div id="adminSelected" class="small" style="margin-top:8px">Click username to view details</div>
+          </div>
+
+          <div style="margin-top:14px">
+            <strong>System</strong>
+            <div class="small" style="margin-top:8px">Total users: <span id="sysTotal">0</span></div>
+            <div class="small">Active: <span id="sysActive">0</span></div>
+            <div class="small">Pending withdraws: <span id="sysPending">0</span></div>
+            <div style="margin-top:10px"><button id="exportUsers" class="glow">Export users CSV</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="small">Data stored locally (localStorage). Admin monitor reads same keys.</footer>
+  </div>
+
+<script>
+/* portal.html - unified client & admin (single-file)
+   Storage:
+     - users: [{ username, password, balance, birth, question, answer, isAdmin, isActive, transactions:[] }]
+     - withdraws: [{ user, method, number, amount, status, ts }]
+   Behavior:
+     - single login: if isAdmin true -> admin dashboard else client dashboard
+     - registration creates isActive:false
+     - forgot password via question
+     - game 5 unique random Qs per round (+2 per correct)
+     - withdraw requests min 5, deduct immediately, status 'processing'
+     - admin can activate/deactivate, approve, mark paid (paid keeps transactions)
+*/
+
+(function(){
+  // ---------- Elements ----------
+  const showSection = id => {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('show'));
+    const el = document.getElementById(id);
+    if(el) el.classList.add('show');
+    window.scrollTo(0,0);
+  };
+
+  // login
+  const loginUser = document.getElementById('loginUser');
+  const loginPass = document.getElementById('loginPass');
+  const loginBtn = document.getElementById('loginBtn');
+
+  // nav
+  const btnGotoRegister = document.getElementById('btnGotoRegister');
+  const btnGotoForgot = document.getElementById('btnGotoForgot');
+
+  // register
+  const regUser = document.getElementById('regUser');
+  const regPass = document.getElementById('regPass');
+  const regPass2 = document.getElementById('regPass2');
+  const regBirth = document.getElementById('regBirth');
+  const regQ = document.getElementById('regQ');
+  const regA = document.getElementById('regA');
+  const registerBtn = document.getElementById('registerBtn');
+  const backToLoginFromRegister = document.getElementById('backToLoginFromRegister');
+
+  // forgot
+  const fpUser = document.getElementById('fpUser');
+  const fpBirth = document.getElementById('fpBirth');
+  const fpFindBtn = document.getElementById('fpFindBtn');
+  const fpStep1 = document.getElementById('fpStep1');
+  const fpStep2 = document.getElementById('fpStep2');
+  const fpStep3 = document.getElementById('fpStep3');
+  const fpUserLabel = document.getElementById('fpUserLabel');
+  const fpQuestion = document.getElementById('fpQuestion');
+  const fpAnswer = document.getElementById('fpAnswer');
+  const fpCheckBtn = document.getElementById('fpCheckBtn');
+  const fpCancel2 = document.getElementById('fpCancel2');
+  const fpUserLabel2 = document.getElementById('fpUserLabel2');
+  const fpNewPass = document.getElementById('fpNewPass');
+  const fpNewPass2 = document.getElementById('fpNewPass2');
+  const fpSetBtn = document.getElementById('fpSetBtn');
+  const fpCancel3 = document.getElementById('fpCancel3');
+  const backToLoginFromFP = document.getElementById('backToLoginFromFP');
+
+  // client dashboard
+  const profileName = document.getElementById('profileName');
+  const balanceEl = document.getElementById('balance');
+  const accState = document.getElementById('accState');
+  const logoutBtnClient = document.getElementById('logoutBtnClient');
+  const btnPlay = document.getElementById('btnPlay');
+  const btnWithdraw = document.getElementById('btnWithdraw');
+  const btnTx = document.getElementById('btnTx');
+
+  // game
+  const gameCounter = document.getElementById('gameCounter');
+  const questionText = document.getElementById('questionText');
+  const answerInput = document.getElementById('answerInput');
+  const submitAnswer = document.getElementById('submitAnswer');
+  const backFromGame = document.getElementById('backFromGame');
+
+  // withdraw
+  const wMethod = document.getElementById('wMethod');
+  const wNumber = document.getElementById('wNumber');
+  const wAmount = document.getElementById('wAmount');
+  const reqWithdraw = document.getElementById('reqWithdraw');
+  const backFromWithdraw = document.getElementById('backFromWithdraw');
+  const myWithdraws = document.getElementById('myWithdraws');
+
+  // tx
+  const txList = document.getElementById('txList');
+  const backFromTx = document.getElementById('backFromTx');
+
+  // admin
+  const adminCard = document.getElementById('adminCard');
+  const adminUsersTable = document.querySelector('#adminUsersTable tbody');
+  const adminWithdrawTable = document.querySelector('#adminWithdrawTable tbody');
+  const adminSelected = document.getElementById('adminSelected');
+  const adminSearch = document.getElementById('adminSearch');
+  const adminRefreshToggle = document.getElementById('adminRefreshToggle');
+  const adminLogout = document.getElementById('adminLogout');
+  const exportUsersBtn = document.getElementById('exportUsers');
+  const sysTotal = document.getElementById('sysTotal');
+  const sysActive = document.getElementById('sysActive');
+  const sysPending = document.getElementById('sysPending');
+
+  // misc
+  const loginCard = document.getElementById('loginCard');
+  const registerCard = document.getElementById('registerCard');
+  const forgotCard = document.getElementById('forgotCard');
+  const clientDashboard = document.getElementById('clientDashboard');
+  const gameCard = document.getElementById('gameCard');
+  const withdrawCard = document.getElementById('withdrawCard');
+  const txCard = document.getElementById('txCard');
+
+  // ---------- Data ----------
+  let users = JSON.parse(localStorage.getItem('users') || '[]');
+  let withdraws = JSON.parse(localStorage.getItem('withdraws') || '[]');
+  let currentUser = null;
+  let adminAutoRefresh = true;
+  let adminInterval = null;
+
+  // seed minimal admin account if none (hidden username to avoid "admin" label)
+  (function ensureAdmin(){
+    if(!users.some(u => u.isAdmin)){
+      users.push({ username:'sysoperator', password:'hidden-pass-01', balance:0, birth:'1970-01-01', question:'hidden', answer:'hidden', isAdmin:true, isActive:true, transactions:[] });
+      localStorage.setItem('users', JSON.stringify(users));
+    }
+  })();
+
+  // sample question bank
+  const questionBank = [
+    {q:'2 + 2', a:'4'},
+    {q:'5 * 3', a:'15'},
+    {q:'10 - 7', a:'3'},
+    {q:'9 / 3', a:'3'},
+    {q:'6 * 6', a:'36'},
+    {q:'8 + 12', a:'20'},
+    {q:'15 - 5', a:'10'},
+    {q:"Who is the national hero of the Philippines?", a:'Rizal'},
+    {q:'What is the tallest tree?', a:'Sequoia'},
+    {q:'What is 12 - 8', a:'4'},
+    {q:'What color is the sky (common answer)?', a:'blue'},
+    {q:'What is 7 + 8', a:'15'}
+  ];
+
+  // ---------- Helpers ----------
+  function saveAll(){
+    localStorage.setItem('users', JSON.stringify(users));
+    localStorage.setItem('withdraws', JSON.stringify(withdraws));
+  }
+  function findUser(username){
+    return users.find(u => u.username === username);
+  }
+  function show(pageId){
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('show'));
+    const el = document.getElementById(pageId);
+    if(el) el.classList.add('show');
+    window.scrollTo(0,0);
+  }
+  function updateClientProfileUI(){
+    if(currentUser){
+      profileName.innerText = currentUser.username;
+      balanceEl.innerText = (currentUser.balance || 0);
+      accState.innerHTML = currentUser.isActive ? '<span style="color:var(--cyan)">Account active</span>' : '<span style="color:var(--warn)">Account inactive — wait admin</span>';
+    } else {
+      profileName.innerText = 'Guest';
+      balanceEl.innerText = '0';
+      accState.innerText = '';
+    }
+  }
+
+  // ---------- Navigation & Auth ----------
+  btnGotoRegister.onclick = ()=> show('registerCard');
+  backToLoginFromRegister.onclick = ()=> show('loginCard');
+  btnGotoForgot.onclick = ()=> show('forgotCard');
+  backToLoginFromFP.onclick = ()=> { fpStep1.style.display='block'; fpStep2.style.display='none'; fpStep3.style.display='none'; show('loginCard'); };
+
+  // register
+  registerBtn.onclick = ()=>{
+    const u = (regUser.value||'').trim();
+    const p = regPass.value||'';
+    const p2 = regPass2.value||'';
+    const b = regBirth.value||'';
+    const q = regQ.value||'';
+    const a = (regA.value||'').trim();
+    if(!u || !p || !p2 || !b || !q || !a){ alert('Fill all fields'); return; }
+    if(p !== p2){ alert('Passwords do not match'); return; }
+    if(users.some(x => x.username.toLowerCase() === u.toLowerCase())){ alert('Username exists'); return; }
+    const newUser = { username:u, password:p, balance:0, birth:b, question:q, answer:a, isAdmin:false, isActive:false, transactions:[] };
+    users.push(newUser);
+    saveAll();
+    alert('Registered. Wait for admin activation before logging in.');
+    // clear
+    regUser.value=''; regPass.value=''; regPass2.value=''; regBirth.value=''; regA.value='';
+    show('loginCard');
+  };
+
+  // login
+  loginBtn.onclick = ()=>{
+    const u = (loginUser.value||'').trim();
+    const p = loginPass.value||'';
+    const user = users.find(x => x.username.toLowerCase() === u.toLowerCase() && x.password === p);
+    if(!user){ alert('Wrong credentials'); return; }
+    if(!user.isAdmin && user.isActive === false){ alert('Account not activated'); return; }
+    currentUser = user;
+    // route based on isAdmin
+    if(currentUser.isAdmin){
+      // admin dashboard
+      show('adminCard');
+      startAdminAutoRefresh();
+      renderAdminAll();
+    } else {
+      updateClientProfileUI();
+      show('clientDashboard');
+    }
+    // clear login fields
+    loginUser.value=''; loginPass.value='';
+  };
+
+  // forgot password flow
+  fpFindBtn.onclick = ()=>{
+    const u = (fpUser.value||'').trim();
+    const b = fpBirth.value||'';
+    const user = users.find(x => x.username.toLowerCase() === u.toLowerCase() && x.birth === b);
+    if(!user){ alert('No matching account'); return; }
+    fpUserLabel.innerText = user.username;
+    fpQuestion.innerText = user.question;
+    fpStep1.style.display = 'none';
+    fpStep2.style.display = 'block';
+    fpStep3.style.display = 'none';
+  };
+  fpCheckBtn.onclick = ()=>{
+    const u = (fpUser.value||'').trim();
+    const ans = (fpAnswer.value||'').trim();
+    const user = users.find(x => x.username.toLowerCase() === u.toLowerCase());
+    if(!user){ alert('User not found'); return; }
+    if(ans !== user.answer){ alert('Wrong answer'); return; }
+    fpUserLabel2.innerText = user.username;
+    fpStep2.style.display = 'none';
+    fpStep3.style.display = 'block';
+  };
+  fpSetBtn.onclick = ()=>{
+    const u = (fpUser.value||'').trim();
+    const newp = fpNewPass.value||'';
+    const newp2 = fpNewPass2.value||'';
+    if(!newp || !newp2){ alert('Enter new password'); return; }
+    if(newp !== newp2){ alert('Passwords do not match'); return; }
+    const user = users.find(x => x.username.toLowerCase() === u.toLowerCase());
+    if(!user){ alert('User not found'); return; }
+    user.password = newp;
+    saveAll();
+    alert('Password updated. Please login.');
+    fpUser.value=''; fpBirth.value=''; fpAnswer.value=''; fpNewPass.value=''; fpNewPass2.value='';
+    fpStep1.style.display='block'; fpStep2.style.display='none'; fpStep3.style.display='none';
+    show('loginCard');
+  };
+  fpCancel2.onclick = ()=> { fpStep1.style.display='block'; fpStep2.style.display='none'; };
+  fpCancel3.onclick = ()=> { fpStep1.style.display='block'; fpStep3.style.display='none'; };
+
+  // ---------- Client interactions ----------
+  logoutBtnClient.onclick = ()=>{
+    currentUser = null;
+    show('loginCard');
+  };
+
+  btnPlay.onclick = ()=>{
+    if(!currentUser){ alert('Login first'); return; }
+    if(currentUser.isActive === false){ alert('Account not activated'); return; }
+    startGame();
+  };
+  btnWithdraw.onclick = ()=>{
+    if(!currentUser){ alert('Login first'); return; }
+    if(currentUser.isActive === false){ alert('Account not activated'); return; }
+    renderMyWithdraws();
+    show('withdrawCard');
+  };
+  btnTx.onclick = ()=>{
+    if(!currentUser){ alert('Login first'); return; }
+    renderTransactions();
+    show('txCard');
+  };
+
+  // ---------- Game ----------
+  let gameSet = [];
+  let gamePos = 0;
+  function startGame(){
+    // pick 5 random non-repeating questions
+    const pool = questionBank.slice();
+    gameSet = [];
+    while(pool.length && gameSet.length < 5){
+      const idx = Math.floor(Math.random()*pool.length);
+      gameSet.push(pool.splice(idx,1)[0]);
+    }
+    gamePos = 0;
+    showQuestion();
+    show('gameCard');
+  }
+  function showQuestion(){
+    if(gamePos >= gameSet.length){
+      alert('Round complete');
+      show('clientDashboard');
+      return;
+    }
+    questionText.innerText = gameSet[gamePos].q;
+    gameCounter.innerText = 'Question ' + (gamePos+1) + ' / 5';
+    answerInput.value = '';
+    answerInput.focus();
+  }
+  submitAnswer.onclick = ()=>{
+    if(!currentUser){ alert('Login first'); show('loginCard'); return; }
+    const ans = (answerInput.value||'').trim();
+    if(ans === ''){ alert('Enter an answer'); return; }
+    const correct = (ans.toLowerCase() === (gameSet[gamePos].a||'').toLowerCase());
+    currentUser.transactions = currentUser.transactions || [];
+    if(correct){
+      currentUser.balance = (currentUser.balance || 0) + 2;
+      currentUser.transactions.push({ type:'Game', desc: gameSet[gamePos].q, amount:2, ts: new Date().toISOString() });
+      alert('Correct! +2₱');
+    } else {
+      currentUser.transactions.push({ type:'Game', desc: gameSet[gamePos].q + ' (wrong)', amount:0, ts: new Date().toISOString() });
+      alert('Wrong! Correct: ' + gameSet[gamePos].a);
+    }
+    // persist current user into users array
+    const u = findUser(currentUser.username);
+    if(u){
+      u.balance = currentUser.balance;
+      u.transactions = currentUser.transactions;
+      saveAll();
+    }
+    gamePos++;
+    if(gamePos < 5) showQuestion();
+    else { alert('Round finished'); show('clientDashboard'); updateClientProfileUI(); }
+  };
+  backFromGame.onclick = ()=> show('clientDashboard');
+
+  // ---------- Withdraw ----------
+  function renderMyWithdraws(){
+    const mine = withdraws.filter(w => w.user === currentUser.username);
+    if(mine.length === 0){
+      myWithdraws.innerHTML = '<div class="small">No withdraws yet.</div>';
+      return;
+    }
+    let html = '<table><thead><tr><th>Method</th><th>Number</th><th>Amount</th><th>Status</th></tr></thead><tbody>';
+    mine.forEach(w => {
+      html += `<tr><td>${(w.method||'').toUpperCase()}</td><td>${w.number||''}</td><td>${w.amount}₱</td><td><span class="status ${w.status === 'paid' ? 'active' : (w.status === 'approved' ? 'active' : '')}">${w.status||'processing'}</span></td></tr>`;
+    });
+    html += '</tbody></table>';
+    myWithdraws.innerHTML = html;
+  }
+  reqWithdraw.onclick = ()=>{
+    if(!currentUser){ alert('Login first'); return; }
+    const method = wMethod.value;
+    const number = (wNumber.value||'').trim();
+    const amount = parseInt(wAmount.value);
+    if(!number || isNaN(amount) || amount < 5){ alert('Enter valid number & amount (>=5)'); return; }
+    if(amount > (currentUser.balance || 0)){ alert('Not enough balance'); return; }
+    // deduct now, create withdraw record
+    currentUser.balance -= amount;
+    currentUser.transactions = currentUser.transactions || [];
+    currentUser.transactions.push({ type:'Withdraw Request', desc: `${method.toUpperCase()} ${number}`, amount:-amount, ts: new Date().toISOString() });
+    withdraws.push({ user: currentUser.username, method, number, amount, status:'processing', ts: new Date().toISOString() });
+    // persist
+    const u = findUser(currentUser.username);
+    if(u){ u.balance = currentUser.balance; u.transactions = currentUser.transactions; }
+    saveAll();
+    renderMyWithdraws();
+    updateClientProfileUI();
+    alert('Withdraw requested. Wait for admin to approve and mark paid.');
+    wNumber.value=''; wAmount.value='';
+  };
+  backFromWithdraw.onclick = ()=> show('clientDashboard');
+
+  // ---------- Transactions ----------
+  function renderTransactions(){
+    if(!currentUser){ txList.innerHTML = '<div class="small">Login first</div>'; return; }
+    const txs = currentUser.transactions || [];
+    if(!txs.length){ txList.innerHTML = '<div class="small">No transactions yet</div>'; return; }
+    let html = '<table><thead><tr><th>Type</th><th>Description</th><th>Amount</th><th>When</th></tr></thead><tbody>';
+    txs.slice().reverse().forEach(t => {
+      const when = t.ts ? new Date(t.ts).toLocaleString() : '';
+      const amt = (typeof t.amount === 'number') ? (t.amount>0 ? '+'+t.amount+'₱' : t.amount+'₱') : '';
+      html += `<tr><td>${t.type||''}</td><td>${t.desc||''}</td><td>${amt}</td><td style="font-size:0.85rem;color:var(--muted)">${when}</td></tr>`;
+    });
+    html += '</tbody></table>';
+    txList.innerHTML = html;
+  }
+  backFromTx.onclick = ()=> show('clientDashboard');
+
+  // ---------- Admin UI ----------
+  let adminLoggedIn = null;
+  function renderAdminAll(){
+    renderAdminUsers();
+    renderAdminWithdraws();
+    updateAdminStats();
+  }
+  function renderAdminUsers(){
+    adminUsersTable.innerHTML = '';
+    const filter = (adminSearch.value||'').trim().toLowerCase();
+    let total=0, active=0;
+    users.forEach(u => {
+      if(u.isAdmin) return; // hide admin/system accounts
+      if(filter && !u.username.toLowerCase().includes(filter)) return;
+      total++;
+      if(u.isActive) active++;
+      const tr = document.createElement('tr');
+      const tdName = document.createElement('td'); const a = document.createElement('a'); a.href='#'; a.innerText = u.username; a.className='link'; a.onclick = (e)=>{ e.preventDefault(); showAdminUser(u.username); };
+      tdName.appendChild(a);
+      const tdBal = document.createElement('td'); tdBal.innerText = (u.balance||0) + '₱';
+      const tdStatus = document.createElement('td'); const sp = document.createElement('span'); sp.className = 'status ' + (u.isActive ? 'active' : 'inactive'); sp.innerText = u.isActive ? 'Active' : 'Inactive'; tdStatus.appendChild(sp);
+      const tdAction = document.createElement('td');
+      const btn = document.createElement('button'); btn.className='secondary'; btn.innerText = u.isActive ? 'Deactivate' : 'Activate'; btn.onclick = ()=> { toggleUserActive(u.username); };
+      tdAction.appendChild(btn);
+      tr.appendChild(tdName); tr.appendChild(tdBal); tr.appendChild(tdStatus); tr.appendChild(tdAction);
+      adminUsersTable.appendChild(tr);
+    });
+    sysTotal.innerText = total;
+    sysActive.innerText = active;
+  }
+  function renderAdminWithdraws(){
+    adminWithdrawTable.innerHTML = '';
+    let pending = 0;
+    withdraws.forEach((w, idx) => {
+      const tr = document.createElement('tr');
+      const tdUser = document.createElement('td'); tdUser.innerText = w.user;
+      const tdMethod = document.createElement('td'); tdMethod.innerText = (w.method||'').toUpperCase();
+      const tdNumber = document.createElement('td'); tdNumber.innerText = w.number || '';
+      const tdAmount = document.createElement('td'); tdAmount.innerText = (w.amount||0) + '₱';
+      const tdStatus = document.createElement('td'); const sp = document.createElement('span'); sp.className='status ' + (w.status === 'paid' ? 'active' : ''); sp.innerText = w.status || 'processing'; tdStatus.appendChild(sp);
+      const tdAction = document.createElement('td');
+      if((w.status||'processing') === 'processing'){
+        const approve = document.createElement('button'); approve.className='glow'; approve.style.padding='6px 8px'; approve.innerText='Approve'; approve.onclick = ()=> { approveWithdraw(idx); };
+        tdAction.appendChild(approve); pending++;
+      } else if((w.status||'processing') === 'approved'){
+        const mark = document.createElement('button'); mark.className='glow'; mark.style.padding='6px 8px'; mark.innerText='Mark Paid'; mark.onclick = ()=> { markPaid(idx); };
+        tdAction.appendChild(mark);
+      } else {
+        tdAction.innerText = '—';
+      }
+      tr.appendChild(tdUser); tr.appendChild(tdMethod); tr.appendChild(tdNumber); tr.appendChild(tdAmount); tr.appendChild(tdStatus); tr.appendChild(tdAction);
+      adminWithdrawTable.appendChild(tr);
+    });
+    sysPending.innerText = pending;
+  }
+  function toggleUserActive(username){
+    const u = findUser(username);
+    if(!u) return;
+    u.isActive = !u.isActive;
+    saveAll();
+    renderAdminAll();
+    alert(`${username} is now ${u.isActive ? 'Active' : 'Inactive'}`);
+  }
+  function showAdminUser(username){
+    const u = findUser(username);
+    if(!u){ adminSelected.innerHTML = 'User not found'; return; }
+    let html = `<div style="font-weight:800">${u.username}</div><div class="small">Balance: <strong>${u.balance||0}₱</strong></div><div class="small">Status: <strong>${u.isActive ? 'Active' : 'Inactive'}</strong></div>`;
+    html += `<div style="margin-top:8px"><button id="adminToggleUser" class="secondary">${u.isActive ? 'Deactivate' : 'Activate'}</button> <button id="adminViewTx" class="secondary">View transactions</button></div>`;
+    adminSelected.innerHTML = html;
+    document.getElementById('adminToggleUser').onclick = ()=> { toggleUserActive(u.username); };
+    document.getElementById('adminViewTx').onclick = ()=> { showUserTransactions(u.username); };
+  }
+  function showUserTransactions(username){
+    const u = findUser(username);
+    if(!u){ alert('User not found'); return; }
+    let html = '<div class="transactions">';
+    const txs = u.transactions || [];
+    if(txs.length === 0) html += '<div class="small">No transactions</div>';
+    else {
+      txs.slice().reverse().forEach(t => {
+        html += `<div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.02)"><div class="small">${t.type||'Tx'} - ${t.desc||''} ${typeof t.amount === 'number' ? (t.amount>0?'<strong style="color:var(--ok)">+'+t.amount+'₱</strong>':'<strong style="color:var(--danger)">'+t.amount+'₱</strong>') : ''}</div><div class="small" style="color:var(--muted)">${t.ts ? new Date(t.ts).toLocaleString() : ''}</div></div>`;
+      });
+    }
+    html += '</div>';
+    adminSelected.innerHTML = `<div style="font-weight:800">${u.username}</div><div class="small">Balance: ${u.balance||0}₱</div><div style="margin-top:8px">${html}</div>`;
+  }
+  function approveWithdraw(idx){
+    if(!withdraws[idx]) return;
+    withdraws[idx].status = 'approved';
+    saveAll();
+    renderAdminAll();
+    alert(`Withdraw #${idx} approved`);
+  }
+  function markPaid(idx){
+    if(!withdraws[idx]) return;
+    withdraws[idx].status = 'paid';
+    // add transaction record to user
+    const w = withdraws[idx];
+    const u = findUser(w.user);
+    if(u){
+      u.transactions = u.transactions || [];
+      u.transactions.push({ type:'Withdraw Paid', desc: `${w.method.toUpperCase()} ${w.number}`, amount:-w.amount, ts: new Date().toISOString() });
+      saveAll();
+    } else {
+      saveAll();
+    }
+    renderAdminAll();
+    alert(`Withdraw #${idx} marked as paid`);
+  }
+
+  // admin events
+  adminSearch.addEventListener('input', renderAdminUsers);
+  adminRefreshToggle.onclick = ()=>{
+    adminAutoRefresh = !adminAutoRefresh;
+    adminRefreshToggle.innerText = adminAutoRefresh ? 'ON' : 'OFF';
+    if(adminAutoRefresh) startAdminAutoRefresh(); else stopAdminAutoRefresh();
+  };
+  adminLogout.onclick = ()=> { stopAdminAutoRefresh(); show('loginCard'); adminLoggedIn = null; };
+
+  exportUsersBtn.onclick = ()=>{
+    const rows = [['username','balance','isActive']];
+    users.filter(u => !u.isAdmin).forEach(u => rows.push([u.username, u.balance||0, u.isActive ? 'Active':'Inactive']));
+    const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type:'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'users.csv'; a.click(); URL.revokeObjectURL(url);
+  };
+
+  function updateAdminFromStorage(){
+    users = JSON.parse(localStorage.getItem('users')||'[]');
+    withdraws = JSON.parse(localStorage.getItem('withdraws')||'[]');
+  }
+  function renderAdminWithdraws(){ renderAdminWithdraws; } // placeholder to satisfy linter (actual implementation above)
+
+  function startAdminAutoRefresh(){
+    stopAdminAutoRefresh();
+    adminInterval = setInterval(()=> {
+      if(adminAutoRefresh){
+        updateAdminFromStorage();
+        renderAdminAll();
+      }
+    }, 2000);
+  }
+  function stopAdminAutoRefresh(){ if(adminInterval) clearInterval(adminInterval); adminInterval = null; }
+
+  function updateAdminStats(){
+    const tot = users.filter(u => !u.isAdmin).length;
+    const act = users.filter(u => !u.isAdmin && u.isActive).length;
+    const pending = withdraws.filter(w => (w.status||'processing') === 'processing').length;
+    sysTotal.innerText = tot;
+    sysActive.innerText = act;
+    sysPending.innerText = pending;
+  }
+
+  // ---------- Storage listen (sync across tabs) ----------
+  window.addEventListener('storage', (e) => {
+    if(e.key === 'users' || e.key === 'withdraws'){
+      users = JSON.parse(localStorage.getItem('users') || '[]');
+      withdraws = JSON.parse(localStorage.getItem('withdraws') || '[]');
+      // if admin view visible, refresh
+      if(document.getElementById('adminCard').classList.contains('show')){
+        renderAdminAll();
+      }
+      // if client logged in, update UI
+      if(currentUser && !currentUser.isAdmin){
+        const u = findUser(currentUser.username);
+        if(u){ currentUser = u; updateClientProfileUI(); }
+      }
+    }
+  });
+
+  // ---------- initial load ----------
+  function init(){
+    users = JSON.parse(localStorage.getItem('users') || '[]');
+    withdraws = JSON.parse(localStorage.getItem('withdraws') || '[]');
+    // ensure admin exists (already done above)
+    saveAll();
+    show('loginCard');
+  }
+  init();
+
+  // update admin users/render functions (re-declare renderAdminUsers and Withdraws to ensure closure)
+  function renderAdminUsers(){ /* implementation exists above - call wrapper */ 
+    // call full render to refresh tables
+    renderAdminAllTables();
+  }
+  // to avoid duplication issues, define a function that calls the actual rendering code (we already defined earlier functions but to ensure consistent references):
+  function renderAdminAllTables(){
+    // rebuild users table
+    adminUsersTable.innerHTML = '';
+    const filter = (adminSearch.value||'').trim().toLowerCase();
+    let total=0, active=0;
+    users.forEach(u => {
+      if(u.isAdmin) return;
+      if(filter && !u.username.toLowerCase().includes(filter)) return;
+      total++; if(u.isActive) active++;
+      const tr = document.createElement('tr');
+      const tdName = document.createElement('td'); const a = document.createElement('a'); a.href='#'; a.innerText = u.username; a.className='link'; a.onclick = (e)=>{ e.preventDefault(); showAdminUser(u.username); };
+      tdName.appendChild(a);
+      const tdBal = document.createElement('td'); tdBal.innerText = (u.balance||0) + '₱';
+      const tdStatus = document.createElement('td'); const sp = document.createElement('span'); sp.className = 'status ' + (u.isActive ? 'active' : 'inactive'); sp.innerText = u.isActive ? 'Active' : 'Inactive'; tdStatus.appendChild(sp);
+      const tdAction = document.createElement('td'); const btn = document.createElement('button'); btn.className='secondary'; btn.innerText = u.isActive ? 'Deactivate' : 'Activate'; btn.onclick = ()=> { toggleUserActive(u.username); };
+      tdAction.appendChild(btn);
+      tr.appendChild(tdName); tr.appendChild(tdBal); tr.appendChild(tdStatus); tr.appendChild(tdAction);
+      adminUsersTable.appendChild(tr);
+    });
+    sysTotal.innerText = total; sysActive.innerText = active;
+
+    // withdraws
+    adminWithdrawTable.innerHTML = '';
+    let pending = 0;
+    withdraws.forEach((w, idx) => {
+      const tr = document.createElement('tr');
+      const tdUser = document.createElement('td'); tdUser.innerText = w.user;
+      const tdMethod = document.createElement('td'); tdMethod.innerText = (w.method||'').toUpperCase();
+      const tdNumber = document.createElement('td'); tdNumber.innerText = w.number || '';
+      const tdAmount = document.createElement('td'); tdAmount.innerText = (w.amount||0) + '₱';
+      const tdStatus = document.createElement('td'); const sp = document.createElement('span'); sp.className='status ' + (w.status === 'paid' ? 'active' : ''); sp.innerText = w.status || 'processing'; tdStatus.appendChild(sp);
+      const tdAction = document.createElement('td');
+      if((w.status||'processing') === 'processing'){
+        const approve = document.createElement('button'); approve.className='glow'; approve.style.padding='6px 8px'; approve.innerText='Approve'; approve.onclick = ()=> { approveWithdraw(idx); };
+        tdAction.appendChild(approve); pending++;
+      } else if((w.status||'processing') === 'approved'){
+        const mark = document.createElement('button'); mark.className='glow'; mark.style.padding='6px 8px'; mark.innerText='Mark Paid'; mark.onclick = ()=> { markPaid(idx); };
+        tdAction.appendChild(mark);
+      } else {
+        tdAction.innerText = '—';
+      }
+      tr.appendChild(tdUser); tr.appendChild(tdMethod); tr.appendChild(tdNumber); tr.appendChild(tdAmount); tr.appendChild(tdStatus); tr.appendChild(tdAction);
+      adminWithdrawTable.appendChild(tr);
+    });
+    sysPending.innerText = pending;
+  }
+
+  // wire admin rendering shortcut
+  function renderAdminAll(){ renderAdminAllTables(); updateAdminStats(); }
+
+  // expose approve & markPaid referenced earlier
+  window.approveWithdraw = approveWithdraw;
+  window.markPaid = markPaid;
+
+  // ---------- END ----------
+})();
+</script>
+</body>
+</html>
     <!-- FORGOT PAGE -->
     <div id="forgotPage" class="card section">
       <h2 style="margin:0 0 10px 0;color:var(--neon1)">Reset password</h2>
